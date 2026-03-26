@@ -4,6 +4,16 @@
 
 一个**医学 3D 模型展示与分享系统**。项目以 [`PHP`](docker/php/Dockerfile:1) + [`MySQL`](install/install.php:96) + [`Three.js`](public/assets/js/three.min.js) 为核心，支持 **病例管理、STL 上传、服务端异步预处理为 GLB、前台安全查看、Docker 一键部署**。
 
+### demo 
+
+link: https://3d.czsyyy.cn/v?token=cddaa9000ca8fb4ed363a4c8457ced10
+password: `1234`
+
+![](https://cnb.cool/cnb/feedback/-/imgs/iJNqKu0d4sgUCof5JvUQrE/5663b78e-6b6c-41ec-80e0-966285d07af3.png)
+
+　 
+
+
 ---
 
 ## 功能亮点
