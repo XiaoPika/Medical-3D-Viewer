@@ -4,7 +4,12 @@
 
 A **medical 3D case presentation and sharing system** designed for hospitals, clinical teams, and medical education scenarios. Built with [`PHP`](docker/php/Dockerfile:1), [`MySQL`](install/install.php:96), and [`Three.js`](public/assets/js/three.min.js), the project supports **case management, STL upload, server-side asynchronous preprocessing to GLB, secure front-end viewing, and Docker-based deployment**.
 
-> Keywords: medical 3D, STL, GLB, case sharing, Three.js, PHP, Docker, intranet/extranet deployment, web-based medical model viewer
+### demo
+link: https://3d.czsyyy.cn/v?token=cddaa9000ca8fb4ed363a4c8457ced10
+password: `1234`
+![](https://cnb.cool/cnb/feedback/-/imgs/iJNqKu0d4sgUCof5JvUQrE/5663b78e-6b6c-41ec-80e0-966285d07af3.png)
+
+　
 
 ---
 
@@ -187,66 +192,6 @@ After deployment is completed, it is recommended to restrict `/install/` using g
 
 ---
 
-## Development Notes
-
-### Favicon
-
-Place your favicon file at:
-
-- [`public/favicon.ico`](public/favicon.ico)
-
-All major frontend pages, backend pages, and installer pages now reference `/favicon.ico` directly.
-
-### Build and Publish Docker Images
-
-You can publish the image to Docker Hub or other registries such as GHCR.
-
-#### Docker Hub example
-
-```bash
-docker login
-docker build -t <your-dockerhub-username>/medical3d-viewer:latest -f docker/php/Dockerfile .
-docker push <your-dockerhub-username>/medical3d-viewer:latest
-```
-
-#### GitHub Container Registry example
-
-```bash
-echo <github-token> | docker login ghcr.io -u <github-username> --password-stdin
-docker build -t ghcr.io/<github-username>/medical3d-viewer:latest -f docker/php/Dockerfile .
-docker push ghcr.io/<github-username>/medical3d-viewer:latest
-```
-
-#### Deploy from a published image
-
-If you publish the image, you can change the deployment mode of [`docker-compose.yml`](docker-compose.yml) from `build:` to `image:`, for example:
-
-```yaml
-services:
-  app:
-    image: <your-registry>/medical3d-viewer:latest
-    restart: unless-stopped
-    ports:
-      - "8098:80"
-      - "8099:81"
-```
-
-This approach is suitable when you want to distribute a prebuilt image directly instead of building on the target server.
-
-### Changes that usually require rebuilding the image
-
-- [`docker/php/Dockerfile`](docker/php/Dockerfile)
-- [`package.json`](package.json)
-
-### Changes that usually do not require rebuilding in development mode
-
-- [`app/`](app)
-- [`public/assets/`](public/assets)
-- [`scripts/`](scripts)
-- [`routes/web.php`](routes/web.php)
-
----
-
 ## License
 
-It is recommended to add a dedicated [`LICENSE`](LICENSE) file before publishing the repository as an open-source project.
+ [`Apache 2.0`](LICENSE).
