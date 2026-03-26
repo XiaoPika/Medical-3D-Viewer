@@ -1,0 +1,16 @@
+.env
+storage/installed.lock
+storage/logs/*.log
+storage/sessions/sess_*
+storage/uploads/cases/
+public/uploads/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+dev/
+node_modules/
+supervisord.log
+supervisord.pid

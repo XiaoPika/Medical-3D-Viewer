@@ -1,0 +1,207 @@
+:root {
+    --bg-start: #f7fbff;
+    --bg-end: #eef3ff;
+    --card: rgba(255,255,255,.9);
+    --card-border: rgba(148,163,184,.18);
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --primary: #2563eb;
+    --primary-strong: #1d4ed8;
+    --accent: #8b5cf6;
+    --danger: #ef4444;
+    --success: #10b981;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --shadow: 0 20px 70px rgba(15,23,42,.12);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+}
+
+* { box-sizing: border-box; }
+body.admin-body {
+    margin: 0;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(96,165,250,.28), transparent 26%),
+        radial-gradient(circle at top right, rgba(167,139,250,.18), transparent 28%),
+        linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    min-height: 100vh;
+}
+
+.admin-shell { max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; }
+.admin-header {
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding: 18px 24px; margin-bottom: 24px;
+    background: rgba(15,23,42,.92); color: #fff; border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+.admin-brand { display:flex; flex-direction:column; gap:4px; }
+.admin-brand small { color: rgba(255,255,255,.7); font-size: 12px; }
+.admin-header-actions { display:flex; gap:12px; align-items:center; }
+
+.admin-footer {
+    margin-top: 24px;
+    padding: 16px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.admin-footer strong {
+    color: #334155;
+    font-weight: 600;
+}
+
+.admin-footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.admin-footer a:hover {
+    text-decoration: underline;
+}
+
+.admin-footer--compact {
+    margin-top: 18px;
+    padding: 0;
+}
+
+input[type="number"].input-no-spin::-webkit-outer-spin-button,
+input[type="number"].input-no-spin::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"].input-no-spin {
+    -moz-appearance: textfield;
+}
+
+.admin-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    padding: 28px;
+}
+
+.admin-title-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:24px; }
+.admin-title-row h1, .admin-title-row h2, .admin-title-row h3 { margin:0; }
+.admin-subtitle { color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.admin-stack { display:grid; gap:24px; }
+.admin-grid-2 { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:18px; }
+.admin-grid-4 { display:grid; grid-template-columns: 2fr 1.2fr .8fr .8fr; gap:14px; align-items:end; }
+.admin-grid-upload { display:grid; grid-template-columns: 2.2fr 1.2fr .8fr .8fr; gap:14px; align-items:end; }
+
+.field, .admin-field { display:flex; flex-direction:column; gap:8px; margin-bottom: 16px; }
+.field.full, .admin-field.full { grid-column: 1 / -1; }
+label { font-size: 14px; color: #334155; font-weight: 600; }
+input, select, textarea, button {
+    font: inherit;
+}
+input, select, textarea {
+    width: 100%; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid #cbd5e1; background: rgba(255,255,255,.95); color: var(--text);
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    background: #fff;
+}
+textarea { min-height: 130px; resize: vertical; }
+input[type="date"], input[type="datetime-local"] { min-height: 48px; }
+
+.btn, .admin-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:0; text-decoration:none; cursor:pointer;
+    padding: 11px 16px; border-radius: 14px; font-weight: 600;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.btn:hover, .admin-btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color:#fff; box-shadow: 0 16px 30px rgba(79,70,229,.18); }
+.btn-secondary { background: #e2e8f0; color: #0f172a; }
+.btn-danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color:#fff; }
+.btn-ghost { background: rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.16); }
+
+.admin-pill {
+    display:inline-flex; align-items:center; border-radius:999px; padding:5px 11px; font-size:12px;
+    background:#dbeafe; color:#1d4ed8; font-weight:600;
+}
+
+.admin-link-box {
+    background: linear-gradient(135deg, rgba(239,246,255,.95), rgba(245,243,255,.92));
+    border:1px solid rgba(147,197,253,.42); border-radius: 18px; padding:14px 16px;
+}
+.admin-link-box a { color: var(--primary); text-decoration: none; word-break: break-all; }
+.admin-link-compact { max-width: 280px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.admin-table { width:100%; border-collapse: collapse; min-width: 1020px; }
+.admin-table th, .admin-table td { padding: 14px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align: top; }
+.admin-table th { background: var(--surface-soft); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.admin-table-wrap { overflow:auto; border-radius: 18px; border:1px solid rgba(226,232,240,.9); }
+.admin-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.admin-actions.between { justify-content:space-between; }
+.inline-form { display:grid; grid-template-columns:minmax(180px,1.4fr) 86px 72px 92px auto auto; gap:10px; align-items:center; }
+.admin-batch-form { display:grid; gap:16px; }
+.admin-model-row { display:grid; grid-template-columns: minmax(180px,1.4fr) 92px 84px 110px 130px auto; gap:10px; align-items:center; }
+.admin-model-meta { min-width: 210px; }
+.admin-section-divider { height:1px; background:var(--line); margin:24px 0; }
+.check-inline, .check-group { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.muted { color: var(--muted); font-size: 13px; }
+.error-box { padding: 12px 14px; border-radius: 14px; border:1px solid #fecaca; color:#b91c1c; background:#fef2f2; }
+.success-box { padding: 12px 14px; border-radius: 14px; border:1px solid #a7f3d0; color:#065f46; background:#ecfdf5; margin-bottom: 16px; }
+.color-chip { width: 40px; height: 40px; border-radius: 999px; border: 2px solid #e2e8f0; padding:4px; background:#fff; cursor:pointer; }
+.color-chip::-webkit-color-swatch-wrapper { padding:0; }
+.color-chip::-webkit-color-swatch { border:none; border-radius:999px; }
+.color-chip::-moz-color-swatch { border:none; border-radius:999px; }
+.admin-pill.status-ready { background:#dcfce7; color:#166534; }
+.admin-pill.status-pending { background:#dbeafe; color:#1d4ed8; }
+.admin-pill.status-failed { background:#fee2e2; color:#b91c1c; }
+
+.air-datepicker.admin-airdp-theme {
+    border-radius: 18px;
+    border: 1px solid rgba(226,232,240,.95);
+    box-shadow: 0 20px 50px rgba(15,23,42,.16);
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-nav {
+    border-bottom: 1px solid rgba(226,232,240,.9);
+    background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(139,92,246,.05));
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-nav--title,
+.air-datepicker.admin-airdp-theme .air-datepicker-nav--action {
+    color: #334155;
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-body--day-name {
+    color: #94a3b8;
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-cell.-selected-,
+.air-datepicker.admin-airdp-theme .air-datepicker-cell.-selected-.-current- {
+    background: #2563eb;
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-cell.-current- {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.air-datepicker.admin-airdp-theme .air-datepicker-button {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+@media (max-width: 960px) {
+    .admin-shell { padding: 18px 14px 36px; }
+    .admin-header, .admin-title-row { flex-direction: column; align-items: stretch; }
+    .admin-grid-2, .admin-grid-4, .inline-form { grid-template-columns: 1fr; }
+}

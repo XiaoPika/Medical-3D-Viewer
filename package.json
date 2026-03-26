@@ -1,0 +1,9 @@
+{
+  "name": "medical3d-viewer-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.3.0",
+    "three": "0.128.0"
+  }
+}
