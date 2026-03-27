@@ -196,4 +196,4 @@ Nginx 双入口定义位于 [`docker/php/nginx.conf`](docker/php/nginx.conf:16) 
 
 ## 许可证
 
-本项目采用 [`Apache 2.0 `](LICENSE) 许可证。
+本项目采用 [`Apache 2.0`](LICENSE) 许可证。
